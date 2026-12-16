@@ -1,2 +1,4 @@
-# LG Smart Remote V2 — IR edition
+# LG Smart Remote V3 — IR edition
 Android source project. Open in Android Studio, sync Gradle, install on a phone with built-in Consumer IR hardware. Build > Build APK(s). No Wi-Fi or Internet permission required at runtime. Common LG NEC 38 kHz codes are provisional and not tested on 32LM636BPTB. Discrete ON/OFF may not work on all models. JioHotstar and YouTube buttons remain but display a message; use Home and navigation instead. No TV response can be read over IR. Browser preview cannot transmit. APK build and physical TV tests have not been performed.
+
+V3 restores full-width audio controls, horizontal power labels, button borders, and app shortcuts below playback. Native IR implementation unchanged. Header retained from V2; decorative menu icons from concept preview omitted because no menu functionality was requested.
