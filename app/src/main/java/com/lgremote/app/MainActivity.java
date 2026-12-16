@@ -13,7 +13,7 @@ public class MainActivity extends Activity {
  for(int i=0;i<keys.length;i++) CODES.put(keys[i],codes[i]);
  for(int i=0;i<10;i++) CODES.put(Integer.toString(i),0x10+i);
  }
- @Override public void onCreate(Bundle b){super.onCreate(b);ir=(ConsumerIrManager)getSystemService(CONSUMER_IR_SERVICE);view=new WebView(this);setContentView(view);view.setFitsSystemWindows(true);view.getSettings().setJavaScriptEnabled(true);view.getSettings().setAllowFileAccess(false);view.getSettings().setAllowContentAccess(false);view.setWebViewClient(new WebViewClient(){@Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}});view.addJavascriptInterface(new Bridge(),"NativeRemote");view.loadUrl("file:///android_asset/index.html");}
+ @Override public void onCreate(Bundle b){super.onCreate(b);ir=(ConsumerIrManager)getSystemService(CONSUMER_IR_SERVICE);view=new WebView(this);setContentView(view);view.setFitsSystemWindows(true);view.getSettings().setJavaScriptEnabled(true);view.getSettings().setDomStorageEnabled(true);view.setWebChromeClient(new WebChromeClient());view.getSettings().setAllowFileAccess(false);view.getSettings().setAllowContentAccess(false);view.setWebViewClient(new WebViewClient(){@Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}});view.addJavascriptInterface(new Bridge(),"NativeRemote");view.loadUrl("file:///android_asset/index.html");}
  static int[] pattern(int command){int[] p=new int[67];p[0]=9000;p[1]=4500;int[] bytes={0x04,0xFB,command,command^255};int j=2;for(int x:bytes)for(int bit=0;bit<8;bit++){p[j++]=560;p[j++]=((x>>bit)&1)==1?1690:560;}p[j]=560;return p;}
  public class Bridge {
  @JavascriptInterface public boolean hasIr(){return ir!=null&&ir.hasIrEmitter();}
