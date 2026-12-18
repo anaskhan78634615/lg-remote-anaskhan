@@ -9,5 +9,7 @@ button:active{filter:brightness(1.25);transform:scale(.98)}button:focus-visible{
 .power,.wake{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;min-height:54px}.power{background:#852b39}.wake{background:#235b46}.power svg,.wake svg{flex:none}
 .navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#1d222e;border-radius:36px;padding:15px;margin:18px 0}.navigation button:first-child,.navigation button:last-child{grid-column:2}.navigation button:nth-child(2){grid-column:1}.navigation button{min-height:68px}.ok{background:#426ba5;border-radius:50%}
 .audio-controls{align-items:stretch}.rocker{display:flex;flex-direction:column;gap:8px;text-align:center;justify-content:space-between;min-width:0}.rocker button{width:100%;min-height:54px}.rocker span{font-size:12px;color:#aab4c5}.rocker:nth-child(2){justify-content:center}
-.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.numbers button:last-child{grid-column:2}.hotstar{color:#79baff}.youtube{color:#fff;background:#9c2630}
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.numbers button:last-child{grid-column:2}
 @media(min-width:600px){main{padding-inline:24px}button{font-size:17px}}
+
+#keyboard{display:flex;align-items:center;justify-content:center;gap:8px}#keyboard svg{flex:none}

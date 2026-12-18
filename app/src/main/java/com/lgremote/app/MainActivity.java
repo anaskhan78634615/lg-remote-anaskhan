@@ -17,7 +17,7 @@ public class MainActivity extends Activity {
  static int[] pattern(int command){int[] p=new int[67];p[0]=9000;p[1]=4500;int[] bytes={0x04,0xFB,command,command^255};int j=2;for(int x:bytes)for(int bit=0;bit<8;bit++){p[j++]=560;p[j++]=((x>>bit)&1)==1?1690:560;}p[j]=560;return p;}
  public class Bridge {
  @JavascriptInterface public boolean hasIr(){return ir!=null&&ir.hasIrEmitter();}
- @JavascriptInterface public String command(String key){if(!hasIr())return "No built-in IR blaster detected";if(key.equals("HOTSTAR")||key.equals("YOUTUBE"))return "Direct app IR code not verified. Use Home and navigation.";Integer c=CODES.get(key);if(c==null)return "Unsupported button";try{ir.transmit(38000,pattern(c));return "IR sent: "+key+" (TV response not confirmed)";}catch(RuntimeException e){return "IR transmission failed: "+e.getMessage();}}
+ @JavascriptInterface public String command(String key){if(!hasIr())return "No built-in IR blaster detected";Integer c=CODES.get(key);if(c==null)return "Unsupported button";try{ir.transmit(38000,pattern(c));return "IR sent: "+key+" (TV response not confirmed)";}catch(RuntimeException e){return "IR transmission failed: "+e.getMessage();}}
  }
  @Override protected void onDestroy(){view.removeJavascriptInterface("NativeRemote");view.destroy();super.onDestroy();}
 }
